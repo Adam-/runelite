@@ -1277,7 +1277,10 @@ class Sidebar extends JComponent
 			}
 
 			revalidate();
-			if (this == overflowButtons && overflowMenu.isPopupMenuVisible())
+			if (this == overflowButtons && overflowMenu.isPopupMenuVisible()
+				// setLocation() creates a new heavyweight popup, which causes Container.retargetMouseEvent
+				// to drop mouse events from the in-progress drag
+				&& (draggedTab == null || dragStartContainer != this))
 			{
 				var window = SwingUtilities.getWindowAncestor(this);
 				assert window.getType() == Window.Type.POPUP;
