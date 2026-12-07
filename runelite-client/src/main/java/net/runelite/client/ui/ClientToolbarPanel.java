@@ -26,6 +26,7 @@ package net.runelite.client.ui;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.util.Comparator;
 import java.util.TreeMap;
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -44,7 +45,9 @@ import net.runelite.client.util.SwingUtil;
 @Singleton
 class ClientToolbarPanel extends JPanel
 {
-	private final TreeMap<NavigationButton, Component> entries = new TreeMap<>(NavigationButton.COMPARATOR);
+	private static final Comparator<NavigationButton> COMPARATOR = Comparator.comparing(NavigationButton::getPriority)
+		.thenComparing(NavigationButton::getTooltip);
+	private final TreeMap<NavigationButton, Component> entries = new TreeMap<>(COMPARATOR);
 
 	@Inject
 	ClientToolbarPanel()

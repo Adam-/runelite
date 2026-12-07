@@ -26,7 +26,6 @@
 package net.runelite.client.ui;
 
 import java.awt.image.BufferedImage;
-import java.util.Comparator;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -40,9 +39,6 @@ import lombok.Value;
 @Builder
 public class NavigationButton
 {
-	static final Comparator<NavigationButton> COMPARATOR = Comparator.comparing(NavigationButton::getPriority)
-		.thenComparing(NavigationButton::getTooltip);
-
 	/**
 	 * Id of the button
 	 */
